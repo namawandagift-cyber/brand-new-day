@@ -5,17 +5,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Attach to Edge",
-            "port": 9222,
-            "request": "attach",
-            "type": "msedge",
-            "webRoot": "${workspaceFolder}"
-        },
-        {
-            "type": "msedge",
+            "type": "editor-browser",
             "request": "launch",
             "name": "Open school.html",
-            "file": "c:\\Users\\NAMAWANDA GIFT\\Desktop\\brand new day\\school.html"
+            "url": "file:///c%3A/Users/Thinkpad/Desktop/school%20website/school.html"
         }
     ]
 }
