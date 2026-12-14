@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Management | META SCHOOL</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/site.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #c92335;
+            --red-dark: #a91d2d;
+            --red-soft: #fff0f1;
+            --dark: #252525;
+            --background: #f7f7f8;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--dark);
+            font-family: Arial, sans-serif;
+        }
+
+        .topbar {
+            background: white;
+            border-bottom: 1px solid #eee;
+            padding: 18px 0;
+        }
+
+        .brand {
+            color: var(--red);
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .page-title {
+            font-weight: 800;
+        }
+
+        .main-card {
+            background: white;
+            border: 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.04);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control, .form-select {
+            padding: 11px;
+            border-radius: 8px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 .2rem rgba(201,35,53,.1);
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: white;
+            border: none;
+        }
+
+        .btn-red:hover {
+            background: var(--red-dark);
+            color: white;
+        }
+
+        .summary-box {
+            background: var(--red-soft);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .summary-box h3 {
+            font-weight: 800;
+            margin: 8px 0 0;
+        }
+
+        .subject-grade {
+            font-weight: 700;
+        }
+
+        .table thead th {
+            background: #f8f8f8;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .footer-note {
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="topbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="brand">META SCHOOL</span>
+            <a href="admin.html" class="btn btn-outline-dark btn-sm">
+                Back to Admin
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <div class="mb-4">
+            <span class="text-danger fw-bold">ACADEMIC MANAGEMENT</span>
+            <h2 class="page-title mt-2">Results Management</h2>
+            <p class="text-secondary">
+                Enter, calculate and publish student academic results.
+            </p>
+        </div>
+
+        <div class="main-card p-4 mb-4">
+
+            <h4 class="section-title mb-4">Student Information</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Select Student</label>
+                    <select id="studentSelect" class="form-select">
+                        <option value="">Loading students...</option>
+                    </select>
+                    <small class="text-secondary" id="studentCount"></small>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Academic Year</label>
+                    <input type="number" id="academicYear"
+                           class="form-control" value="2026">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Term</label>
+                    <select id="term" class="form-select">
+                        <option value="">Choose term</option>
+                        <option>Term 1</option>
+                        <option>Term 2</option>
+                        <option>Term 3</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Examination Date</label>
+                    <input type="date" id="examDate" class="form-control">
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="section-title mb-0">Subject Results</h4>
+
+                <button type="button" class="btn btn-outline-danger"
+                        onclick="addSubject()">
+                    + Add Subject
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th style="min-width:180px">Subject Name</th>
+                            <th style="min-width:140px">Marks / 100</th>
+                            <th>Grade</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsTable"></tbody>
+                </table>
+            </div>
+
+            <hr class="my-4">
+
+            <h4 class="section-title mb-3">Performance Summary</h4>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="summary-box">
+                        <small class="text-secondary">Total Marks</small>
+                        <h3 id="totalMarks">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="summary-box">
+                        <small class="text-secondary">Average</small>
+                        <h3 id="averageMarks">0%</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="summary-box">
+                        <small class="text-secondary">Overall Grade</small>
+                        <h3 id="overallGrade">-</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-dark"
+                        onclick="saveResult('draft')">
+                    Save Draft
+                </button>
+
+                <button type="button" class="btn btn-red"
+                        onclick="saveResult('published')">
+                    Publish Results
+                </button>
+            </div>
+
+            <div id="message" class="mt-3" role="status"></div>
+
+        </div>
+
+        <p class="footer-note text-center">
+            META SCHOOL · Academic Results Management
+        </p>
+
+    </main>
+
+    <!-- Load the existing results storage functions -->
+    <script src="js/results.js"></script>
+
+    <script>
+        // Load registered students
+        function loadStudents() {
+            const students = JSON.parse(
+                localStorage.getItem("metaSchoolStudents") || "[]"
+            );
+
+            const select = document.getElementById("studentSelect");
+
+            select.innerHTML = '<option value="">Choose a student</option>';
+
+            students.forEach(student => {
+                const option = document.createElement("option");
+                option.value = student.id;
+                option.textContent = `${student.name} (${student.id})`;
+                select.appendChild(option);
+            });
+
+            document.getElementById("studentCount").textContent =
+                students.length + " registered student(s) available.";
+
+            if (students.length === 0) {
+                showMessage(
+                    "No registered students found. Register a student in Admin first.",
+                    "warning"
+                );
+            }
+        }
+
+        // Grading scale
+        function calculateGrade(marks) {
+            if (marks >= 80) return "A";
+            if (marks >= 70) return "B";
+            if (marks >= 60) return "C";
+            if (marks >= 50) return "D";
+            return "F";
+        }
+
+        // Add a subject row
+        function addSubject() {
+            const tbody = document.getElementById("subjectsTable");
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>
+                    <input type="text"
+                           class="form-control subject-name"
+                           placeholder="e.g. Mathematics">
+                </td>
+
+                <td>
+                    <input type="number"
+                           class="form-control subject-marks"
+                           placeholder="0 - 100"
+                           min="0"
+                           max="100"
+                           step="0.01">
+                </td>
+
+                <td class="subject-grade">-</td>
+
+                <td>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-danger remove-subject">
+                        Remove
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+        }
+
+        // Calculate performance automatically
+        function calculateResults() {
+            let total = 0;
+            let count = 0;
+
+            document.querySelectorAll("#subjectsTable tr").forEach(row => {
+                const input = row.querySelector(".subject-marks");
+                const gradeCell = row.querySelector(".subject-grade");
+
+                const value = input.value.trim();
+
+                if (value === "") {
+                    gradeCell.textContent = "-";
+                    return;
+                }
+
+                const marks = Number(value);
+
+                if (!Number.isFinite(marks) || marks < 0 || marks > 100) {
+                    gradeCell.textContent = "Invalid";
+                    return;
+                }
+
+                gradeCell.textContent = calculateGrade(marks);
+                total += marks;
+                count++;
+            });
+
+            const average = count ? total / count : 0;
+
+            document.getElementById("totalMarks").textContent =
+                total.toFixed(2);
+
+            document.getElementById("averageMarks").textContent =
+                average.toFixed(2) + "%";
+
+            document.getElementById("overallGrade").textContent =
+                count ? calculateGrade(average) : "-";
+        }
+
+        // Display messages
+        function showMessage(message, type) {
+            document.getElementById("message").innerHTML =
+                `<div class="alert alert-${type}">${message}</div>`;
+        }
+
+        // Save draft or publish results
+        function saveResult(status) {
+            const studentId =
+                document.getElementById("studentSelect").value;
+
+            const academicYear =
+                document.getElementById("academicYear").value.trim();
+
+            const term =
+                document.getElementById("term").value;
+
+            const date =
+                document.getElementById("examDate").value;
+
+            if (!studentId || !academicYear || !term || !date) {
+                showMessage(
+                    "Please select a student and complete the academic year, term and examination date.",
+                    "warning"
+                );
+                return;
+            }
+
+            const subjects = [];
+            let valid = true;
+
+            document.querySelectorAll("#subjectsTable tr").forEach(row => {
+                const name =
+                    row.querySelector(".subject-name").value.trim();
+
+                const marksValue =
+                    row.querySelector(".subject-marks").value.trim();
+
+                const marks = Number(marksValue);
+
+                if (
+                    !name ||
+                    marksValue === "" ||
+                    !Number.isFinite(marks) ||
+                    marks < 0 ||
+                    marks > 100
+                ) {
+                    valid = false;
+                    return;
+                }
+
+                subjects.push({
+                    name: name,
+                    marks: marks,
+                    grade: calculateGrade(marks)
+                });
+            });
+
+            if (!valid || subjects.length === 0) {
+                showMessage(
+                    "Enter a subject name and valid marks between 0 and 100 in every row.",
+                    "warning"
+                );
+                return;
+            }
+
+            if (typeof saveStudentResult !== "function") {
+                showMessage(
+                    "Results storage function not found. Check js/results.js.",
+                    "danger"
+                );
+                return;
+            }
+
+            const total = subjects.reduce(
+                (sum, subject) => sum + subject.marks, 0
+            );
+
+            const average = Number(
+                (total / subjects.length).toFixed(2)
+            );
+
+            const result = {
+                studentId: studentId,
+                academicYear: academicYear,
+                term: term,
+                date: date,
+                subjects: subjects,
+                total: total,
+                average: average,
+                overallGrade: calculateGrade(average),
+                status: status
+            };
+
+            try {
+                saveStudentResult(result);
+
+                showMessage(
+                    status === "published"
+                        ? "Results published successfully!"
+                        : "Results saved as a draft successfully!",
+                    "success"
+                );
+            } catch (error) {
+                console.error(error);
+                showMessage(
+                    "Unable to save results. Check the browser console.",
+                    "danger"
+                );
+            }
+        }
+
+        // Handle marks changes and remove buttons
+        document.getElementById("subjectsTable").addEventListener(
+            "input", calculateResults
+        );
+
+        document.getElementById("subjectsTable").addEventListener(
+            "click", function(event) {
+                if (event.target.classList.contains("remove-subject")) {
+                    event.target.closest("tr").remove();
+                    calculateResults();
+                }
+            }
+        );
+
+        // Set today's date and load students
+        document.addEventListener("DOMContentLoaded", function() {
+            const today = new Date();
+            const localDate = new Date(
+                today.getTime() - today.getTimezoneOffset() * 60000
+            ).toISOString().split("T")[0];
+
+            document.getElementById("examDate").value = localDate;
+
+            loadStudents();
+            addSubject();
+        });
+    </script>
+
+</body>
+</html>
+

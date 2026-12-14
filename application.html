@@ -1,0 +1,479 @@
+﻿
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Student Application | META SCHOOL</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c92335">
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link href="css/site.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="school.html">
+                <span class="brand-mark">M</span>
+                META SCHOOL
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="school.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="school.html#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="school.html#programs">Programs</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="portal.html">Students Portal</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="scholarship.html">Scholarships</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contactus.html">Contact</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-school btn-sm" href="application.html">
+                            Apply now <span aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+  <header
+    class="hero"
+style="background-image: url('public/images/Happy College Student Outside Modern Campus___.jpeg');"
+>
+    <div class="container">
+
+        <span class="eyebrow">Admissions</span>
+
+        <h1 class="mt-3 mb-4">
+            Take the next step.
+        </h1>
+
+        <p class="mb-4">
+            Apply to join META SCHOOL by completing the form below.
+        </p>
+
+    </div>
+</header>
+
+    <!-- ================= APPLICATION SECTION ================= -->
+
+    <section class="section-pad section-soft">
+
+        <div class="container">
+
+            <div class="row g-4 align-items-start">
+
+                <!-- APPLICATION GUIDE -->
+
+                <div class="col-lg-4">
+
+                    <div class="red-panel h-100">
+
+                        <span class="text-white-50 small fw-bold text-uppercase">
+                            Application guide
+                        </span>
+
+                        <h2 class="h2 fw-bold mt-3">
+                            Your journey begins here.
+                        </h2>
+
+                        <p>
+                            Complete the student and parent or guardian
+                            information, select the class you are applying
+                            for, and provide any additional details.
+                        </p>
+
+                        <div class="info-line">
+                            <strong>Step 1</strong>
+                            <div>Student information</div>
+                        </div>
+
+                        <div class="info-line">
+                            <strong>Step 2</strong>
+                            <div>Parent / guardian information</div>
+                        </div>
+
+                        <div class="info-line">
+                            <strong>Step 3</strong>
+                            <div>Additional information</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPLICATION FORM -->
+
+                <div class="col-lg-8">
+
+                    <form
+                        class="form-card"
+                        data-demo-form
+                        data-success="Your application details have been checked in this demo. Connect a secure school admissions backend to receive real submissions."
+                    >
+
+                        <h2 class="h3 fw-bold mb-4">
+                            Student Application Form
+                        </h2>
+
+
+                        <!-- STUDENT INFORMATION -->
+
+                        <h3 class="h6 fw-bold text-uppercase mb-3">
+                            Student information
+                        </h3>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="fullName">
+                                    Full name
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    id="fullName"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="dob">
+                                    Date of birth
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    id="dob"
+                                    type="date"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="gender">
+                                    Gender
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="gender"
+                                    required
+                                >
+                                    <option value="">Select gender</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="classApplying">
+                                    Class / Form applying for
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="classApplying"
+                                    required
+                                >
+                                    <option value="">Select class</option>
+                                    <option>Senior One</option>
+                                    <option>Senior Two</option>
+                                    <option>Senior Three</option>
+                                    <option>Senior Four</option>
+                                    <option>Senior Five</option>
+                                    <option>Senior Six</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-12">
+                                <label class="form-label" for="previousSchool">
+                                    Previous school
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    id="previousSchool"
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <hr class="my-4">
+
+
+                        <!-- PARENT / GUARDIAN INFORMATION -->
+
+                        <h3 class="h6 fw-bold text-uppercase mb-3">
+                            Parent / guardian information
+                        </h3>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="guardian">
+                                    Parent / guardian name
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    id="guardian"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="phone">
+                                    Phone number
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    id="phone"
+                                    type="tel"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="email">
+                                    Email address
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    id="email"
+                                    type="email"
+                                >
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="address">
+                                    Address
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    id="address"
+                                >
+                            </div>
+
+
+                            <div class="col-12">
+                                <label class="form-label" for="additional">
+                                    Additional information
+                                </label>
+
+                                <textarea
+                                    class="form-control"
+                                    id="additional"
+                                    rows="4"
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+
+                        <!-- FORM NOTIFICATION -->
+
+                        <div
+                            class="alert alert-success d-none mt-4"
+                            data-form-notice
+                            role="status"
+                        ></div>
+
+
+                        <!-- SUBMIT BUTTON -->
+
+                        <button
+                            class="btn btn-school mt-4"
+                            type="submit"
+                        >
+                            Submit application ↗
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- SCHOOL INFORMATION -->
+
+                <div class="col-lg-5">
+
+                    <div class="footer-brand mb-3">
+                        META SCHOOL
+                    </div>
+
+                    <p class="mb-0">
+                        Building minds. Shaping the future.
+                        A supportive learning environment where students
+                        develop knowledge, character, creativity and confidence.
+                    </p>
+
+                </div>
+
+
+                <!-- EXPLORE LINKS -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h6 class="fw-bold mb-3">Explore</h6>
+
+                    <div class="d-grid gap-2">
+
+                        <a href="school.html#about">About</a>
+
+                        <a href="school.html#programs">Programs</a>
+
+                        <a href="scholarship.html">Scholarships</a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STUDENT LINKS -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h6 class="fw-bold mb-3">Student links</h6>
+
+                    <div class="d-grid gap-2">
+
+                        <a href="application.html">Apply</a>
+
+                        <a href="payfess.html">Check fees</a>
+
+                        <a href="portal.html">Student portal</a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="col-lg-3">
+
+                    <h6 class="fw-bold mb-3">Contact</h6>
+
+                    <p class="mb-1">+256 7236777890</p>
+
+                    <p class="mb-1">info@metaschool.com</p>
+
+                    <p class="mb-0">Kampala, Uganda</p>
+
+                </div>
+
+            </div>
+
+
+            <hr class="border-secondary my-4">
+
+
+            <!-- COPYRIGHT -->
+
+            <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+
+                <span>
+                    © <span data-year></span> META SCHOOL. All rights reserved.
+                </span>
+
+                <span>
+                    Learning. Character. Opportunity.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/site.js"></script>
+
+</body>
+</html>

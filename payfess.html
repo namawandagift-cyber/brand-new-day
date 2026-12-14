@@ -1,0 +1,383 @@
+﻿<!doctype html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Check Fees | META SCHOOL</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c92335">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link href="css/site.css" rel="stylesheet">
+    <style>
+        /* PUBLIC NAVIGATION BAR */
+.public-navbar {
+    width: 100%;
+    background: #ffffff;
+    padding: 16px 0;
+    border-bottom: 1px solid #eeeeee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(23, 36, 58, 0.05);
+}
+
+.public-navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap !important;
+}
+
+/* BRAND */
+.public-navbar .brand {
+    color: #17243a;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.public-navbar .brand span {
+    color: #c92335;
+}
+
+/* NAVIGATION LINKS */
+.public-navbar .nav-link {
+    color: #17243a;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.public-navbar .nav-link:hover {
+    color: #c92335;
+}
+
+/* APPLY BUTTON */
+.public-navbar .primary-btn {
+    background: #c92335;
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.public-navbar .primary-btn:hover {
+    background: #a91d2c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(201, 35, 53, 0.2);
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+    .public-navbar .container {
+        flex-wrap: wrap !important;
+        justify-content: center;
+    }
+
+    .public-navbar .container > div {
+        justify-content: center;
+        gap: 15px !important;
+    }
+
+    .public-navbar .brand {
+        font-size: 22px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="public-navbar" id="publicNavbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <a href="school.html" class="brand">META<span>.</span> SCHOOL</a>
+
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <a href="school.html" class="nav-link">Home</a>
+            <a href="school.html#about" class="nav-link">About</a>
+            <a href="payfess.html" class="nav-link">Fees</a>
+            <a href="contactus.html" class="nav-link">Contact</a>
+            <a href="application.html" class="primary-btn">Apply Now</a>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Hero Section -->
+<header class="hero" style="--hero-image:url('../public/images/Bedfordview Campus (1).jpeg')">
+
+        <div class="container">
+
+            <span class="eyebrow">Student accounts</span>
+
+            <h1 class="mt-3 mb-4">
+                Understand your school fees.
+            </h1>
+
+            <p class="mb-4">
+                Check the fee estimate for O-Level and A-Level and review
+                a fee record in this browser-based demonstration.
+            </p>
+
+        </div>
+    </header>
+
+
+    <!-- Fee Checker Section -->
+    <section class="section-pad section-soft">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- Student Details Form -->
+                <div class="col-lg-5">
+
+                    <form class="form-card" id="feesForm">
+
+                        <span class="eyebrow">Fee checker</span>
+
+                        <h2 class="h3 fw-bold mt-2 mb-4">
+                            Student details
+                        </h2>
+
+                        <div class="mb-3">
+
+                            <label class="form-label" for="studentName">
+                                Student name
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="studentName"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label" for="studentClass">
+                                Class level
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="studentClass"
+                                required
+                            >
+                                <option value="">Choose class level</option>
+                                <option>O-Level</option>
+                                <option>A-Level</option>
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label" for="amountPaid">
+                                Amount paid (UGX)
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="amountPaid"
+                                type="number"
+                                min="0"
+                                step="1"
+                                required
+                            >
+
+                        </div>
+
+                        <button class="btn btn-school w-100" type="submit">
+                            Check fees
+                        </button>
+
+                        <p class="small text-secondary mt-3 mb-0">
+                            Fee amounts shown are the values configured in
+                            this demonstration: O-Level UGX 500,000;
+                            A-Level UGX 1,000,000.
+                        </p>
+
+                    </form>
+                </div>
+
+
+                <!-- Fee Records Table -->
+                <div class="col-lg-7">
+
+                    <div class="content-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                            <div>
+
+                                <span class="eyebrow">Records</span>
+
+                                <h2 class="h3 fw-bold mt-2 mb-0">
+                                    Fees records
+                                </h2>
+
+                            </div>
+
+                            <span class="badge badge-soft rounded-pill">
+                                Session demo
+                            </span>
+
+                        </div>
+
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Class</th>
+                                        <th>Required</th>
+                                        <th>Paid</th>
+                                        <th>Balance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="feesTable">
+
+                                    <tr data-empty-row>
+                                        <td colspan="6" class="text-center text-secondary py-5">
+                                            No records yet. Enter student details above.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <div class="alert alert-warning small mb-0">
+                            This calculator does not connect to official
+                            student accounts or a payment system. Confirm
+                            balances with the school administration.
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- School Description -->
+                <div class="col-lg-5">
+
+                    <div class="footer-brand mb-3">
+                        META SCHOOL
+                    </div>
+
+                    <p class="mb-0">
+                        Building minds. Shaping the future. A supportive
+                        learning environment where students develop
+                        knowledge, character, creativity and confidence.
+                    </p>
+
+                </div>
+
+
+                <!-- Explore Links -->
+                <div class="col-6 col-lg-2">
+
+                    <h6 class="fw-bold mb-3">Explore</h6>
+
+                    <div class="d-grid gap-2">
+                        <a href="school.html#about">About</a>
+                        <a href="school.html#programs">Programs</a>
+                        <a href="scholarship.html">Scholarships</a>
+                    </div>
+
+                </div>
+
+
+                <!-- Student Links -->
+                <div class="col-6 col-lg-2">
+
+                    <h6 class="fw-bold mb-3">Student links</h6>
+
+                    <div class="d-grid gap-2">
+                        <a href="application.html">Apply</a>
+                        <a href="payfess.html">Check fees</a>
+                        <a href="portal.html">Student portal</a>
+                    </div>
+
+                </div>
+
+
+                <!-- Contact Information -->
+                <div class="col-lg-3">
+
+                    <h6 class="fw-bold mb-3">Contact</h6>
+
+                    <p class="mb-1">+256 7236777890</p>
+                    <p class="mb-1">info@metaschool.com</p>
+                    <p class="mb-0">Kampala, Uganda</p>
+
+                </div>
+
+            </div>
+
+
+            <hr class="border-secondary my-4">
+
+
+            <!-- Copyright -->
+            <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+
+                <span>
+                    © <span data-year></span> META SCHOOL. All rights reserved.
+                </span>
+
+                <span>
+                    Learning. Character. Opportunity.
+                </span>
+
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/site.js"></script>
+
+</body>
+</html>
